@@ -56,7 +56,9 @@ static char message[51];
 
 static sx127x_t sx127x;
 
-typedef enum: uint8_t {
+#define MON_ID 8
+
+typedef enum{
     EMETTEUR,
     RECEPTEUR,
     REPETTEUR,
@@ -67,7 +69,7 @@ static lora_mode_t lora_mode;
 int lora_setup_cmd(int argc, char **argv)
 {
 
-    if (argc < 5) {
+    if (argc < 4) {
         puts("usage: setup "
              "<bandwidth (125, 250, 500)> "
              "<spreading factor (7..12)> "
@@ -119,6 +121,7 @@ int lora_setup_cmd(int argc, char **argv)
     }
     uint8_t lora_cr = (uint8_t)(cr - 4);
 
+    
     char* mode = argv[4];
     if (strcmp(mode, "emetteur") == 0) {
         lora_mode = EMETTEUR;
@@ -506,14 +509,67 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
             len = dev->driver->recv(dev, NULL, 0, 0);
             dev->driver->recv(dev, message, len, &packet_info);
 
-            // repeteur code
-            uint8_t id_emetteur=message[0];
-            uint8_t id_recepteur=message[1];
-            uint8_t nb_sauts=message[2];
-            uint8_t nb_saut_max=message[3];
-            uint8_t type_msg=message[4];
-            uint8_t payload_len=message[5];
+            if(lora_mode == REPETTEUR){
+                // repeteur code
+                uint8_t id_emetteur=message[0];
+                uint8_t id_recepteur=message[1];
+                uint8_t nb_sauts=message[2];
+                uint8_t nb_saut_max=message[3];
+                uint8_t type_msg=message[4];
+                uint8_t payload_len=message[5];
 
+                printf("id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
+                    id_emetteur,id_recepteur,nb_sauts,nb_saut_max,type_msg,payload_len);
+                for (int i = 6; i<(payload_len+6);i++){
+                printf("%02x",message[i]);
+                }
+
+                if ( nb_sauts<nb_saut_max){
+                    char new_payload[51];
+                        new_payload[0]=id_emetteur;
+                        new_payload[1]=id_recepteur;
+                        nb_sauts++;
+                        new_payload[2]=nb_sauts;
+                        new_payload[3]=nb_saut_max;
+                        new_payload[4]=type_msg;
+                        new_payload[5]=payload_len;
+                        for (int i = 6; i< (payload_len+6);i++){
+                            new_payload[i] = message[i];
+                        }
+                    
+                        // envoye le message
+                        iolist_t iolist = {
+                            .iol_base = new_payload,
+                            .iol_len = (strlen(new_payload))
+                        };
+
+                        netdev_t *netdev = &sx127x.netdev;
+
+                        if (netdev->driver->send(netdev, &iolist) == -ENOTSUP) {
+                            puts("Cannot send: radio is still transmitting");
+                        }
+
+                        listen_cmd(0,NULL);
+                }
+            }else{
+                //lora_mode == RECEPTEUR
+                // RECEPTEUR code
+                uint8_t id_emetteur=message[0];
+                uint8_t id_recepteur=message[1];
+                uint8_t nb_sauts=message[2];
+                uint8_t nb_saut_max=message[3];
+                uint8_t type_msg=message[4];
+                uint8_t payload_len=message[5];
+
+                if(id_recepteur == MON_ID){
+                    printf("id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
+                        id_emetteur,id_recepteur,nb_sauts,nb_saut_max,type_msg,payload_len);
+                    for (int i = 6; i<(payload_len+6);i++){
+                        printf("%c",message[i]);
+                    }
+                }
+
+            }
 
 
 
@@ -615,9 +671,12 @@ int init_sx1272_cmd(int argc, char **argv)
 // ---------------------------------------------------------------
 // Code repeteur
 
-int init_repeteur(int argc, char **argv){
+int init_repeteur_cmd(int argc, char **argv){
 
-
+    (void)argc;
+    (void)argv;
+    init_sx1272_cmd(0,NULL);
+    lora_mode = REPETTEUR;
     /*
     preamble:16 fait 
     syncword:23 
@@ -638,7 +697,8 @@ int init_repeteur(int argc, char **argv){
     // affectation
     
     sx127x_set_preamble_length(&sx127x,16); // preamble
-    sx127x_set_channel (&sx127x,869000000) // fequance 
+    sx127x_set_channel (&sx127x,869000000); // fequance 
+
     netdev_t *netdev = &sx127x.netdev;
     netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith 
     netdev->driver->set(netdev, NETOPT_SPREADING_FACTOR,&lora_sf, sizeof(lora_sf)); // spread factor
@@ -648,15 +708,61 @@ int init_repeteur(int argc, char **argv){
 
     // --------------------------------------------------------------
     //fonctionement 
-    
-    while(1){
-    listen_cmd(); // on ecoute 
-    
-    
-    }
+    listen_cmd(0,NULL); // on ecoute 
 
+    return 0;
 }
 
+int emetteur_cmd(int argc, char **argv){
+    init_sx1272_cmd(0,NULL);
+    lora_mode = EMETTEUR;
+
+    //initialisation 
+    uint8_t lora_bw = LORA_BW_125_KHZ;
+    uint8_t lora_sf = 11;
+    uint8_t lora_cr = (uint8_t)(8 - 4);
+    uint8_t syncword = fmt_hex_byte("23");
+
+    
+    // affectation
+    
+    sx127x_set_preamble_length(&sx127x,16); // preamble
+    sx127x_set_channel (&sx127x,869000000); // fequance 
+    netdev_t *netdev = &sx127x.netdev;
+    netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith 
+    netdev->driver->set(netdev, NETOPT_SPREADING_FACTOR,&lora_sf, sizeof(lora_sf)); // spread factor
+    netdev->driver->set(netdev, NETOPT_CODING_RATE,&lora_cr, sizeof(lora_cr)); // coding rate
+    netdev->driver->set(netdev, NETOPT_SYNCWORD, &syncword,sizeof(syncword)); // syncword
+    printf("Syncword set to %02x\n", syncword);
+    /*
+    id_recepteur
+    nb_de_saut_max
+    type_msg
+    payload < 51-7
+    */
+    if (argc < 5){
+        printf("message <id_recepteur>  <nb_de_saut_max> <type_msg> <payload>");
+    }
+    uint8_t id_emetteur = MON_ID;
+    uint8_t id_recepteur = atoi(argv[0]);
+    uint8_t nb_de_saut_max = atoi(argv[1]);
+    uint8_t type_msg = atoi(argv[2]);
+    char payload[51];
+    payload[0] = id_emetteur;
+    payload[1] = id_recepteur;
+    payload[2] = 0;
+    payload[3] = nb_de_saut_max;
+    payload[4] = type_msg;
+    payload[5] = strlen(argv[4]);
+    memcpy(&payload[6], argv[4], payload[5]);
+    payload[6 + payload[5]] = '\0'; 
+
+    char *arg[2] = { "send", payload }; 
+
+    send_cmd(2, arg);
+
+    return 0;
+}
 
 
 // TODO add command for setting preamble NETOPT_PREAMBLE_LENGTH
@@ -679,7 +785,8 @@ static const shell_command_t shell_commands[] = {
     { "send",     "Send raw payload string",                 send_cmd },
     { "listen",   "Start raw payload listener",              listen_cmd },
     { "reset",    "Reset the sx127x device",                 reset_cmd },
-    { "repeteur", "initialise le mode repeteur",             init_repeteur},
+    { "repeteur", "initialise le mode repeteur",             init_repeteur_cmd},
+    { "message", "envoye un message en tant que emetteur",   emetteur_cmd},
     { NULL, NULL, NULL }
 };
 
