@@ -521,7 +521,7 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
                 printf("id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
                     id_emetteur,id_recepteur,nb_sauts,nb_saut_max,type_msg,payload_len);
                 for (int i = 6; i<(payload_len+6);i++){
-                printf("%02x",message[i]);
+                printf("%c",message[i]);
                 }
 
                 if ( nb_sauts<nb_saut_max){
@@ -677,9 +677,10 @@ int init_repeteur_cmd(int argc, char **argv){
     (void)argv;
     init_sx1272_cmd(0,NULL);
     lora_mode = REPETTEUR;
+
     /*
     preamble:16 fait 
-    syncword:23 
+    syncword:0x17 
     bandwith:125 kHz fait
     spread factor: 11 fait
     frequance 869 MHz
@@ -691,7 +692,7 @@ int init_repeteur_cmd(int argc, char **argv){
     uint8_t lora_bw = LORA_BW_125_KHZ;
     uint8_t lora_sf = 11;
     uint8_t lora_cr = (uint8_t)(8 - 4);
-    uint8_t syncword = fmt_hex_byte("23");
+    uint8_t syncword = fmt_hex_byte("17");
 
     
     // affectation
@@ -744,9 +745,10 @@ int emetteur_cmd(int argc, char **argv){
         printf("message <id_recepteur>  <nb_de_saut_max> <type_msg> <payload>");
     }
     uint8_t id_emetteur = MON_ID;
-    uint8_t id_recepteur = atoi(argv[0]);
-    uint8_t nb_de_saut_max = atoi(argv[1]);
-    uint8_t type_msg = atoi(argv[2]);
+    uint8_t id_recepteur = atoi(argv[1]);
+    uint8_t nb_de_saut_max = atoi(argv[2]);
+    uint8_t type_msg = atoi(argv[3]);
+    printf("%s",argv[4]);
     char payload[51];
     payload[0] = id_emetteur;
     payload[1] = id_recepteur;
@@ -757,9 +759,30 @@ int emetteur_cmd(int argc, char **argv){
     memcpy(&payload[6], argv[4], payload[5]);
     payload[6 + payload[5]] = '\0'; 
 
-    char *arg[2] = { "send", payload }; 
+    //char *arg[2] = { "send", payload }; 
 
-    send_cmd(2, arg);
+    printf("sending \"%s\" payload (%u bytes)\n",
+           &payload[6], payload[5]);
+
+    iolist_t iolist = {
+        .iol_base = payload,
+        .iol_len = payload[5]
+    };
+
+    if (netdev->driver->send(netdev, &iolist) == -ENOTSUP) {
+        puts("Cannot send: radio is still transmitting");
+    }
+
+    return 0;
+}
+
+int config(int argc, char **argv){
+
+    (void)argc;
+    (void)argv;
+
+    printf("bandwidth: %i | channel: %li | coding_rate %i | preamble %i | spreading_factor %i",
+    sx127x_get_bandwidth(&sx127x),sx127x_get_channel(&sx127x),sx127x_get_coding_rate(&sx127x),sx127x_get_preamble_length(&sx127x),sx127x_get_spreading_factor(&sx127x));
 
     return 0;
 }
