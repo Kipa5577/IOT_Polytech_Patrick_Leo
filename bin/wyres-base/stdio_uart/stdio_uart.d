@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/stdio_uart/stdio_uart.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/stdio_uart/stdio_uart.o: \
  /home/patrick/github/RIOT-OS/RIOT/sys/stdio_uart/stdio_uart.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/errno.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/errno.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/reent.h \
@@ -107,7 +107,7 @@
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdio.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/lib/gcc/arm-none-eabi/10.3.1/include/stdarg.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/stdio.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/errno.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/errno.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/reent.h:

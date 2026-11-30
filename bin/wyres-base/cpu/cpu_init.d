@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/cpu/cpu_init.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/cpu/cpu_init.o: \
  /home/patrick/github/RIOT-OS/RIOT/cpu/stm32/cpu_init.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /home/patrick/github/RIOT-OS/RIOT/cpu/cortexm_common/include/cpu.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/irq.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/lib/gcc/arm-none-eabi/10.3.1/include/stdbool.h \
@@ -100,7 +100,7 @@
  /home/patrick/github/campusiot/RIOT-wyres/boards/wyres-base/include/board.h \
  /home/patrick/github/campusiot/RIOT-wyres/boards/wyres-base/include/periph_conf.h \
  /home/patrick/github/RIOT-OS/RIOT/sys/include/pm_layered.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /home/patrick/github/RIOT-OS/RIOT/cpu/cortexm_common/include/cpu.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/irq.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/lib/gcc/arm-none-eabi/10.3.1/include/stdbool.h:

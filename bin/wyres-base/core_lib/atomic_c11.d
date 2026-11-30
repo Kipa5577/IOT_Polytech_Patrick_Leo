@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/core_lib/atomic_c11.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/core_lib/atomic_c11.o: \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/atomic_c11.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdlib.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/machine/ieeefp.h \
@@ -45,7 +45,7 @@
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/compiler_hints.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/container.h \
  /home/patrick/github/RIOT-OS/RIOT/sys/include/debug_irq_disable.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/lib/gcc/arm-none-eabi/10.3.1/include/stddef.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdlib.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/machine/ieeefp.h:

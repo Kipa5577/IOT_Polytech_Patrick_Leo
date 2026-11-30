@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/od/od.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/od/od.o: \
  /home/patrick/github/RIOT-OS/RIOT/sys/od/od.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /home/patrick/github/RIOT-OS/RIOT/core/include/stdio.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdio.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/_ansi.h \
@@ -40,7 +40,7 @@
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/unistd.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/unistd.h \
  /home/patrick/github/RIOT-OS/RIOT/sys/include/od.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /home/patrick/github/RIOT-OS/RIOT/core/include/stdio.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdio.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/_ansi.h:

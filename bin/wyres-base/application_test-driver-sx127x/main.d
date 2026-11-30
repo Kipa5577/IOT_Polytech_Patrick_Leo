@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/application_test-driver-sx127x/main.o: \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/main.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/application_test-driver-sx127x/main.o: \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/main.c \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/errno.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/errno.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/reent.h \
@@ -128,7 +128,7 @@
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/machine/time.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/timespec.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/_timespec.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/errno.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/errno.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/reent.h:

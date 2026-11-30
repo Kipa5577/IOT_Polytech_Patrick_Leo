@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/auto_init/auto_init.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/auto_init/auto_init.o: \
  /home/patrick/github/RIOT-OS/RIOT/sys/auto_init/auto_init.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdint.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/machine/_default_types.h \
@@ -41,7 +41,7 @@
  /home/patrick/github/RIOT-OS/RIOT/sys/include/auto_init_utils.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/xfa.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/macros/xtstr.h \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/preprocessor/preprocessor_successor.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/preprocessor/preprocessor_successor.h \
  /home/patrick/github/RIOT-OS/RIOT/sys/auto_init/include/auto_init_priorities.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/debug.h \
  /home/patrick/github/RIOT-OS/RIOT/core/include/thread.h \
@@ -60,7 +60,7 @@
  /home/patrick/github/RIOT-OS/RIOT/build/pkg/cmsis/CMSIS/Core/Include/mpu_armv7.h \
  /home/patrick/github/RIOT-OS/RIOT/build/pkg/stm32cmsis/l1/Include/system_stm32l1xx.h \
  /home/patrick/github/RIOT-OS/RIOT/cpu/cortexm_common/include/thread_arch.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/lib/gcc/arm-none-eabi/10.3.1/include/stdint.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdint.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/machine/_default_types.h:
@@ -101,7 +101,7 @@
 /home/patrick/github/RIOT-OS/RIOT/sys/include/auto_init_utils.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/xfa.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/macros/xtstr.h:
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/preprocessor/preprocessor_successor.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/preprocessor/preprocessor_successor.h:
 /home/patrick/github/RIOT-OS/RIOT/sys/auto_init/include/auto_init_priorities.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/debug.h:
 /home/patrick/github/RIOT-OS/RIOT/core/include/thread.h:

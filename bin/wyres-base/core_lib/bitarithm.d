@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/core_lib/bitarithm.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/core_lib/bitarithm.o: \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/bitarithm.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /home/patrick/github/RIOT-OS/RIOT/core/include/stdio.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdio.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/_ansi.h \
@@ -39,7 +39,7 @@
  /home/patrick/github/RIOT-OS/RIOT/build/pkg/cmsis/CMSIS/Core/Include/cmsis_gcc.h \
  /home/patrick/github/RIOT-OS/RIOT/build/pkg/cmsis/CMSIS/Core/Include/mpu_armv7.h \
  /home/patrick/github/RIOT-OS/RIOT/build/pkg/stm32cmsis/l1/Include/system_stm32l1xx.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /home/patrick/github/RIOT-OS/RIOT/core/include/stdio.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/stdio.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/_ansi.h:

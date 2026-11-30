@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/newlib_syscalls_default/syscalls.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/newlib_syscalls_default/syscalls.o: \
  /home/patrick/github/RIOT-OS/RIOT/sys/newlib_syscalls_default/syscalls.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/errno.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/errno.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/reent.h \
@@ -108,7 +108,7 @@
  /home/patrick/github/RIOT-OS/RIOT/sys/include/isrpipe.h \
  /home/patrick/github/RIOT-OS/RIOT/core/include/mutex.h \
  /home/patrick/github/RIOT-OS/RIOT/sys/include/tsrb.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/errno.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/errno.h:
 /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/reent.h:

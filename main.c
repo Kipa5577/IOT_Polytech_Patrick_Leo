@@ -52,7 +52,8 @@
 static char stack[SX127X_STACKSIZE];
 static kernel_pid_t _recv_pid;
 
-static char message[32];
+static char message[51];
+
 static sx127x_t sx127x;
 
 int lora_setup_cmd(int argc, char **argv)
@@ -480,6 +481,19 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
         case NETDEV_EVENT_RX_COMPLETE:
             len = dev->driver->recv(dev, NULL, 0, 0);
             dev->driver->recv(dev, message, len, &packet_info);
+
+            // repeteur code
+            uint8_t id_emetteur=message[0];
+            uint8_t id_recepteur=message[1];
+            uint8_t nb_sauts=message[2];
+            uint8_t nb_saut_max=message[3];
+            uint8_t type_msg=message[4];
+            uint8_t payload_len=message[5];
+
+
+
+
+            /*
             if (true){
             printf("{Payload: ");
 
@@ -494,6 +508,7 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
                 packet_info.rssi, (int)packet_info.snr,
                 sx127x_get_time_on_air((const sx127x_t *)dev, len));
             }
+            */
             break;
 
 
@@ -572,6 +587,54 @@ int init_sx1272_cmd(int argc, char **argv)
         return 0;
 }
 
+
+// ---------------------------------------------------------------
+// Code repeteur
+
+int init_repeteur(int argc, char **argv){
+
+
+    /*
+    preamble:16 fait 
+    syncword:23 
+    bandwith:125 kHz fait
+    spread factor: 11 fait
+    frequance 869 MHz
+    code sortie: 8 fait
+    
+    */
+
+    //initialisation 
+    uint8_t lora_bw = LORA_BW_125_KHZ;
+    uint8_t lora_sf = 11;
+    uint8_t lora_cr = (uint8_t)(8 - 4);
+    uint8_t syncword = fmt_hex_byte("23");
+
+    
+    // affectation
+    
+    sx127x_set_preamble_length(&sx127x,16); // preamble
+    sx127x_set_channel (&sx127x,869000000) // fequance 
+    netdev_t *netdev = &sx127x.netdev;
+    netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith 
+    netdev->driver->set(netdev, NETOPT_SPREADING_FACTOR,&lora_sf, sizeof(lora_sf)); // spread factor
+    netdev->driver->set(netdev, NETOPT_CODING_RATE,&lora_cr, sizeof(lora_cr)); // coding rate
+    netdev->driver->set(netdev, NETOPT_SYNCWORD, &syncword,sizeof(syncword)); // syncword
+    printf("Syncword set to %02x\n", syncword);
+
+    // --------------------------------------------------------------
+    //fonctionement 
+    
+    while(1){
+    listen_cmd(); // on ecoute 
+    
+    
+    }
+
+}
+
+
+
 // TODO add command for setting preamble NETOPT_PREAMBLE_LENGTH
 // TODO add command for setting iq_invert NETOPT_IQ_INVERT
 // TODO add command for measuring noise level
@@ -592,8 +655,11 @@ static const shell_command_t shell_commands[] = {
     { "send",     "Send raw payload string",                 send_cmd },
     { "listen",   "Start raw payload listener",              listen_cmd },
     { "reset",    "Reset the sx127x device",                 reset_cmd },
+    { "repeteur", "initialise le mode repeteur",             init_repeteur},
     { NULL, NULL, NULL }
 };
+
+
 
 int main(void) {
 

@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/ztimer_core/init.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/ztimer_core/init.o: \
  /home/patrick/github/RIOT-OS/RIOT/sys/ztimer/init.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/kernel_defines.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/modules.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/riot_version.h \
@@ -110,7 +110,7 @@
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/_pthreadtypes.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/machine/types.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/stdio.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/kernel_defines.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/modules.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/riot_version.h:

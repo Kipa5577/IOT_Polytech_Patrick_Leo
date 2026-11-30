@@ -1,6 +1,6 @@
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/core_lib/ringbuffer.o: \
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/core_lib/ringbuffer.o: \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/ringbuffer.c \
- /home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h \
+ /mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/ringbuffer.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/compiler_hints.h \
  /home/patrick/github/RIOT-OS/RIOT/core/lib/include/assert.h \
@@ -24,7 +24,7 @@
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/lock.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/cdefs.h \
  /usr/local/gcc-arm-none-eabi-10.3-2021.10/arm-none-eabi/include/sys/string.h
-/home/patrick/github/campusiot/RIOT-wyres/tests/driver_sx127x/bin/wyres-base/riotbuild/riotbuild.h:
+/mnt/data/Documents/Polytech_Grenoble/IOT/IOT_Polytech_Patrick_Leo/bin/wyres-base/riotbuild/riotbuild.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/ringbuffer.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/compiler_hints.h:
 /home/patrick/github/RIOT-OS/RIOT/core/lib/include/assert.h:
