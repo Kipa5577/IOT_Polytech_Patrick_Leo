@@ -56,14 +56,23 @@ static char message[51];
 
 static sx127x_t sx127x;
 
+typedef enum: uint8_t {
+    EMETTEUR,
+    RECEPTEUR,
+    REPETTEUR,
+} lora_mode_t;
+
+static lora_mode_t lora_mode;
+
 int lora_setup_cmd(int argc, char **argv)
 {
 
-    if (argc < 4) {
+    if (argc < 5) {
         puts("usage: setup "
              "<bandwidth (125, 250, 500)> "
              "<spreading factor (7..12)> "
-             "<code rate (5..8)>");
+             "<code rate (5..8)>"
+             "<emetteur|recepteur|repetteur>");
         return -1;
     }
 
@@ -109,6 +118,21 @@ int lora_setup_cmd(int argc, char **argv)
         return -1;
     }
     uint8_t lora_cr = (uint8_t)(cr - 4);
+
+    char* mode = argv[4];
+    if (strcmp(mode, "emetteur") == 0) {
+        lora_mode = EMETTEUR;
+    }
+    else if (strcmp(mode, "recepteur") == 0) {
+        lora_mode = RECEPTEUR;
+    }
+    else if (strcmp(mode, "repetteur") == 0) {
+        lora_mode = REPETTEUR;
+    }
+    else {
+        puts("[Error ]setup: invalid lora mode");
+        return -1;
+    }
 
     /* Configure radio device */
     netdev_t *netdev = &sx127x.netdev;
