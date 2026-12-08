@@ -710,7 +710,7 @@ int init_repeteur_cmd(int argc, char **argv){
     uint8_t lora_bw = LORA_BW_125_KHZ;
     uint8_t lora_sf = 11;
     uint8_t lora_cr = (uint8_t)(8 - 4);
-    uint8_t syncword = 0x17 //fmt_hex_byte("17");
+    uint8_t syncword = 0x17; //fmt_hex_byte("17");
 
     // affectation
 
