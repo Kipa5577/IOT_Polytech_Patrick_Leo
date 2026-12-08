@@ -52,7 +52,75 @@
 static char stack[SX127X_STACKSIZE];
 static kernel_pid_t _recv_pid;
 
-static char message[51];
+#define REPEATED_MESSAGES_BUFFER_LEN 12
+#define MESSAGE_PAYLOAD_LEN 45
+#define MESSAGE_SIZE MESSAGE_PAYLOAD_LEN + 5
+static char message[MESSAGE_SIZE];
+
+typedef struct {
+    uint8_t id_emetteur;
+    uint8_t id_recepteur;
+    uint8_t nb_sauts;
+    uint8_t nb_saut_max;
+    uint8_t type_msg;
+    uint8_t payload_len;
+    char payload[MESSAGE_PAYLOAD_LEN];
+} lora_message_t;
+
+#define CHAR_ARR_TO_ESSAGE(arr) (* (lora_message_t*)arr)
+
+static lora_message_t repeated_messages[REPEATED_MESSAGES_BUFFER_LEN];
+static uint8_t repeated_messages_index = 0;
+
+bool compare_messages(lora_message_t msg1, lora_message_t msg2) {
+    if (msg1.id_emetteur  != msg2.id_emetteur)  return false;
+    if (msg1.id_recepteur != msg2.id_recepteur) return false;
+    // On ignore le nombre de sauts, vu que ça augement à chaque répettition
+    if (msg1.nb_saut_max  != msg2.nb_saut_max)  return false;
+    if (msg1.type_msg     != msg2.type_msg)     return false;
+    if (msg1.payload_len  != msg2.payload_len)  return false;
+
+    for (uint8_t i = 0; i < msg1.payload_len; i++) {
+        if (msg1.payload[i] != msg2.payload[i]) return false;
+    }
+
+    return true;
+}
+
+// Renvoie `true` si le message est nouveau
+bool store_repeated_message(lora_message_t msg) {
+    for (uint8_t j = 0; j < REPEATED_MESSAGES_BUFFER_LEN; j++) {
+        uint8_t i = (j + repeated_messages_index) % REPEATED_MESSAGES_BUFFER_LEN;
+
+        if (compare_messages(msg, repeated_messages[i]))
+            return false;
+    }
+
+    repeated_messages_index = (repeated_messages_index + 1) % REPEATED_MESSAGES_BUFFER_LEN;
+    repeated_messages[repeated_messages_index] = msg;
+    return true;
+}
+
+uint8_t full_message_len(lora_message_t msg) {
+    return 6 + msg.payload_len; // 6 = size of header
+}
+
+void affiche_message(lora_message_t msg) {
+    printf(
+        "id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
+        msg.id_emetteur,
+        msg.id_recepteur,
+        msg.nb_sauts,
+        msg.nb_saut_max,
+        msg.type_msg,
+        msg.payload_len
+    );
+
+    for (int i = 0; i < msg.payload_len; i++)
+        printf("%c", msg.payload[i]);
+
+    printf("\n");
+}
 
 static sx127x_t sx127x;
 
@@ -365,6 +433,7 @@ int syncword_cmd(int argc, char **argv)
 
     return 0;
 }
+
 int channel_cmd(int argc, char **argv)
 {
     if (argc < 2) {
@@ -503,7 +572,6 @@ int payload_cmd(int argc, char **argv)
 }
 
 
-
 static void _event_cb(netdev_t *dev, netdev_event_t event)
 {
     if (event == NETDEV_EVENT_ISR) {
@@ -528,48 +596,27 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
             len = dev->driver->recv(dev, NULL, 0, 0);
             dev->driver->recv(dev, message, len, &packet_info);
 
-            if(lora_mode == REPETTEUR){
-                // repeteur code
-                uint8_t id_emetteur=message[0];
-                uint8_t id_recepteur=message[1];
-                uint8_t nb_sauts=message[2];
-                uint8_t nb_saut_max=message[3];
-                uint8_t type_msg=message[4];
-                uint8_t payload_len=message[5];
+            lora_message_t msg = CHAR_ARR_TO_ESSAGE(message);
 
-                printf("id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
-                    id_emetteur,id_recepteur,nb_sauts,nb_saut_max,type_msg,payload_len);
-                for (int i = 6; i<(payload_len+6);i++){
-                    printf("%c",message[i]);
+            if(lora_mode == REPETTEUR && msg.nb_sauts < msg.nb_saut_max && store_repeated_message(msg)) {
+                affiche_message(msg);
+                lora_message_t new_msg;
+                memcpy(&new_msg, &msg, sizeof(lora_message_t));
+                new_msg.nb_sauts++;
+
+                // envoye le message
+                iolist_t iolist = {
+                    .iol_base = (char*) &new_msg,
+                    .iol_len = full_message_len(new_msg),
+                };
+
+                netdev_t *netdev = &sx127x.netdev;
+
+                if (netdev->driver->send(netdev, &iolist) == -ENOTSUP) {
+                    puts("Cannot send: radio is still transmitting");
                 }
 
-                if ( nb_sauts<nb_saut_max){
-                    char new_payload[51];
-                        new_payload[0]=id_emetteur;
-                        new_payload[1]=id_recepteur;
-                        nb_sauts++;
-                        new_payload[2]=nb_sauts;
-                        new_payload[3]=nb_saut_max;
-                        new_payload[4]=type_msg;
-                        new_payload[5]=payload_len;
-                        for (int i = 6; i< (payload_len+6);i++){
-                            new_payload[i] = message[i];
-                        }
-
-                        // envoye le message
-                        iolist_t iolist = {
-                            .iol_base = new_payload,
-                            .iol_len = (strlen(new_payload))
-                        };
-
-                        netdev_t *netdev = &sx127x.netdev;
-
-                        if (netdev->driver->send(netdev, &iolist) == -ENOTSUP) {
-                            puts("Cannot send: radio is still transmitting");
-                        }
-
-                        listen_cmd(0,NULL);
-                }
+                listen_cmd(0,NULL);
             }else{
                 //lora_mode == RECEPTEUR
                 // RECEPTEUR code
@@ -684,7 +731,6 @@ int init_sx1272_cmd(int argc, char **argv)
 
         return 0;
 }
-
 
 // ---------------------------------------------------------------
 // Code repeteur
