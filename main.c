@@ -26,6 +26,7 @@
 #include <string.h>
 #include <inttypes.h>
 
+#include "random.h"
 #include "thread.h"
 #include "shell.h"
 //#include "shell_commands.h"
@@ -84,7 +85,6 @@ bool compare_messages(lora_message_t msg1, lora_message_t msg2) {
         if (msg1.payload[i] != msg2.payload[i]) return false;
     }
 
-    printf("messages sont les mêmes\n");
     return true;
 }
 
@@ -109,7 +109,7 @@ uint8_t full_message_len(lora_message_t msg) {
 
 void affiche_message(lora_message_t msg) {
     printf(
-        "id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
+        "\nid_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
         msg.id_emetteur,
         msg.id_recepteur,
         msg.nb_sauts,
@@ -619,6 +619,10 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
                 };
 
                 netdev_t *netdev = &sx127x.netdev;
+
+                uint32_t delay = random_uint32_range(10, 250);
+                printf("message renvoyé avec %ldms de délay\n", delay);
+                ztimer_sleep(ZTIMER_MSEC, delay);
 
                 if (netdev->driver->send(netdev, &iolist) == -ENOTSUP) {
                     puts("Cannot send: radio is still transmitting");
