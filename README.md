@@ -33,3 +33,10 @@ basic use to check communication between 2 boards :
 ```
 {Payload: "This is RIOT!" (13 bytes), RSSI: 103, SNR: 240}
 ```
+
+
+* To set the correct target :
+```
+export BOARD=wyres-base
+export EXTERNAL_BOARD_DIRS=~/github/campusiot/RIOT-wyres/boards
+```
