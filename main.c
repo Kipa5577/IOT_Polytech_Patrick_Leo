@@ -90,24 +90,21 @@ bool compare_messages(lora_message_t msg1, lora_message_t msg2) {
 
 // Renvoie `true` si le message est nouveau
 bool store_repeated_message(lora_message_t msg) {
-    printf("stockage du message\n");
     for (uint8_t j = 0; j < REPEATED_MESSAGES_BUFFER_LEN; j++) {
         uint8_t i = (j + repeated_messages_index) % REPEATED_MESSAGES_BUFFER_LEN;
 
         if (compare_messages(msg, repeated_messages[i])) {
-            printf("message déjà présent\n");
             return false;
         }
     }
 
-    printf("message stocké\n");
     repeated_messages_index = (repeated_messages_index + 1) % REPEATED_MESSAGES_BUFFER_LEN;
     repeated_messages[repeated_messages_index] = msg;
     return true;
 }
 
 uint8_t full_message_len(lora_message_t msg) {
-    return 6 + msg.payload_len; // 6 = size of header
+    return 6 + msg.payload_len + 1; // 6 = size of header, + {
 }
 
 void affiche_message(lora_message_t msg) {
@@ -121,10 +118,8 @@ void affiche_message(lora_message_t msg) {
         msg.payload_len
     );
 
-    for (int i = 0; i < msg.payload_len; i++)
-        printf("%c", msg.payload[i]);
-
-    printf("\n");
+    if (msg.type_msg == 0) printf("%s\n", msg.payload);
+    else printf("erreur: type de message inconu\n");
 }
 
 static sx127x_t sx127x;
@@ -604,14 +599,14 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
             break;
 
         case NETDEV_EVENT_RX_COMPLETE:
+            puts("Data reception completed");
+
             len = dev->driver->recv(dev, NULL, 0, 0);
             dev->driver->recv(dev, message, len, &packet_info);
 
             lora_message_t msg = CHAR_ARR_TO_MESSAGE(message);
-            printf("lora mode = %d\n", lora_mode);
 
-            // if(lora_mode == REPETTEUR && msg.nb_sauts < msg.nb_saut_max && store_repeated_message(msg)) {
-            if(lora_mode == REPETTEUR && msg.nb_sauts < msg.nb_saut_max) {
+            if(lora_mode == REPETTEUR && msg.nb_sauts < msg.nb_saut_max && store_repeated_message(msg)) {
                 affiche_message(msg);
                 lora_message_t new_msg;
                 memcpy(&new_msg, &msg, sizeof(lora_message_t));
@@ -630,43 +625,16 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
                 }
 
                 setup_lora_reception();
-            }else{
-                //lora_mode == RECEPTEUR
-                // RECEPTEUR code
-                uint8_t id_emetteur=message[0];
-                uint8_t id_recepteur=message[1];
-                uint8_t nb_sauts=message[2];
-                uint8_t nb_saut_max=message[3];
-                uint8_t type_msg=message[4];
-                uint8_t payload_len=message[5];
-
-                if(id_recepteur == MON_ID){
-                    printf("id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
-                        id_emetteur,id_recepteur,nb_sauts,nb_saut_max,type_msg,payload_len);
-                    for (int i = 6; i<(payload_len+6);i++){
-                        printf("%c",message[i]);
-                    }
-                    printf("\n (%d bytes), RSSI: %i, SNR: %i, TOA: %" PRIu32 "}\n",(int)len,packet_info.rssi, (int)packet_info.snr,sx127x_get_time_on_air((const sx127x_t *)dev, len));
-                }
-
+            } else if (lora_mode == RECEPTEUR && msg.id_recepteur == MON_ID) {
+                affiche_message(msg);
+                printf(
+                    "{ (%d bytes), RSSI: %i, SNR: %i, TOA: %" PRIu32 " }\n",
+                    full_message_len(msg),
+                    packet_info.rssi,
+                    (int)packet_info.snr,
+                    sx127x_get_time_on_air((const sx127x_t *)dev, len)
+                );
             }
-
-            /*
-            if (true){
-            printf("{Payload: ");
-
-            for (int i = 0; i<(int)len;i++){
-               printf("%02x",message[i]);
-            }
-            printf(" (%d bytes), RSSI: %i, SNR: %i, TOA: %" PRIu32 "}\n",(int)len,packet_info.rssi, (int)packet_info.snr,sx127x_get_time_on_air((const sx127x_t *)dev, len));
-            }else{
-            printf(
-                "{Payload: \"%s\" (%d bytes), RSSI: %i, SNR: %i, TOA: %" PRIu32 "}\n",
-                message, (int)len,
-                packet_info.rssi, (int)packet_info.snr,
-                sx127x_get_time_on_air((const sx127x_t *)dev, len));
-            }
-            */
             break;
 
 
