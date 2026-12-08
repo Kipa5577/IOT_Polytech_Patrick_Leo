@@ -121,7 +121,7 @@ int lora_setup_cmd(int argc, char **argv)
     }
     uint8_t lora_cr = (uint8_t)(cr - 4);
 
-    
+
     char* mode = argv[4];
     if (strcmp(mode, "emetteur") == 0) {
         lora_mode = EMETTEUR;
@@ -293,13 +293,32 @@ int listen_cmd(int argc, char **argv)
     (void)argc;
     (void)argv;
 
+    lora_mode = RECEPTEUR;
+
     netdev_t *netdev = &sx127x.netdev;
+
+    //initialisation
+    uint8_t lora_bw = LORA_BW_125_KHZ;
+    uint8_t lora_sf = 11;
+    uint8_t lora_cr = (uint8_t)(8 - 4);
+    uint8_t syncword = 0x17;
+
+    // affectation
+    sx127x_set_preamble_length(&sx127x,16); // preamble
+    sx127x_set_channel (&sx127x,869000000); // fequance
+
+    netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith
+    netdev->driver->set(netdev, NETOPT_SPREADING_FACTOR,&lora_sf, sizeof(lora_sf)); // spread factor
+    netdev->driver->set(netdev, NETOPT_CODING_RATE,&lora_cr, sizeof(lora_cr)); // coding rate
+    netdev->driver->set(netdev, NETOPT_SYNCWORD, &syncword,sizeof(syncword)); // syncword
+    printf("Syncword set to %02x\n", syncword);
+
     /* Switch to continuous listen mode */
     const netopt_enable_t single = false;
-
     netdev->driver->set(netdev, NETOPT_SINGLE_RECEIVE, &single, sizeof(single));
-    const uint32_t timeout = 0;
 
+    /* No timeout */
+    const uint32_t timeout = 0;
     netdev->driver->set(netdev, NETOPT_RX_TIMEOUT, &timeout, sizeof(timeout));
 
     /* Switch to RX state */
@@ -521,7 +540,7 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
                 printf("id_emetteur:%i id_recepteur:%i nb_sauts:%i nb_sauts_max:%i type_msg:%i payload_len:%i \n",
                     id_emetteur,id_recepteur,nb_sauts,nb_saut_max,type_msg,payload_len);
                 for (int i = 6; i<(payload_len+6);i++){
-                printf("%c",message[i]);
+                    printf("%c",message[i]);
                 }
 
                 if ( nb_sauts<nb_saut_max){
@@ -536,7 +555,7 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
                         for (int i = 6; i< (payload_len+6);i++){
                             new_payload[i] = message[i];
                         }
-                    
+
                         // envoye le message
                         iolist_t iolist = {
                             .iol_base = new_payload,
@@ -678,37 +697,36 @@ int init_repeteur_cmd(int argc, char **argv){
     lora_mode = REPETTEUR;
 
     /*
-    preamble:16 fait 
-    syncword:0x17 
+    preamble:16 fait
+    syncword:0x17
     bandwith:125 kHz fait
     spread factor: 11 fait
     frequance 869 MHz
     code sortie: 8 fait
-    
+
     */
 
-    //initialisation 
+    //initialisation
     uint8_t lora_bw = LORA_BW_125_KHZ;
     uint8_t lora_sf = 11;
     uint8_t lora_cr = (uint8_t)(8 - 4);
     uint8_t syncword = 0x17 //fmt_hex_byte("17");
 
-    
     // affectation
-    
+
     sx127x_set_preamble_length(&sx127x,16); // preamble
-    sx127x_set_channel (&sx127x,869000000); // fequance 
+    sx127x_set_channel (&sx127x,869000000); // fequance
 
     netdev_t *netdev = &sx127x.netdev;
-    netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith 
+    netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith
     netdev->driver->set(netdev, NETOPT_SPREADING_FACTOR,&lora_sf, sizeof(lora_sf)); // spread factor
     netdev->driver->set(netdev, NETOPT_CODING_RATE,&lora_cr, sizeof(lora_cr)); // coding rate
     netdev->driver->set(netdev, NETOPT_SYNCWORD, &syncword,sizeof(syncword)); // syncword
     printf("Syncword set to %02x\n", syncword);
 
     // --------------------------------------------------------------
-    //fonctionement 
-    listen_cmd(0,NULL); // on ecoute 
+    //fonctionement
+    listen_cmd(0,NULL); // on ecoute
 
     return 0;
 }
@@ -717,19 +735,18 @@ int emetteur_cmd(int argc, char **argv){
     init_sx1272_cmd(0,NULL);
     lora_mode = EMETTEUR;
 
-    //initialisation 
+    //initialisation
     uint8_t lora_bw = LORA_BW_125_KHZ;
     uint8_t lora_sf = 11;
     uint8_t lora_cr = (uint8_t)(8 - 4);
     uint8_t syncword = 0x17;//fmt_hex_byte("23");
 
-    
     // affectation
-    
+
     sx127x_set_preamble_length(&sx127x,16); // preamble
-    sx127x_set_channel (&sx127x,869000000); // fequance 
+    sx127x_set_channel (&sx127x,869000000); // fequance
     netdev_t *netdev = &sx127x.netdev;
-    netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith 
+    netdev->driver->set(netdev, NETOPT_BANDWIDTH,&lora_bw, sizeof(lora_bw)); // bandwith
     netdev->driver->set(netdev, NETOPT_SPREADING_FACTOR,&lora_sf, sizeof(lora_sf)); // spread factor
     netdev->driver->set(netdev, NETOPT_CODING_RATE,&lora_cr, sizeof(lora_cr)); // coding rate
     netdev->driver->set(netdev, NETOPT_SYNCWORD, &syncword,sizeof(syncword)); // syncword
@@ -758,7 +775,7 @@ int emetteur_cmd(int argc, char **argv){
     memcpy(&payload[6], argv[4], payload[5]);
     payload[6 + payload[5]] = '\0';
 
-    //char *arg[2] = { "send", payload }; 
+    //char *arg[2] = { "send", payload };
 
     printf("sending \"%s\" payload (%u bytes)\n",
            &payload[6], payload[5]);
