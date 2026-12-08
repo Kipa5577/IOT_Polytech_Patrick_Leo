@@ -67,7 +67,7 @@ typedef struct {
     char payload[MESSAGE_PAYLOAD_LEN];
 } lora_message_t;
 
-#define CHAR_ARR_TO_ESSAGE(arr) (* (lora_message_t*)arr)
+#define CHAR_ARR_TO_MESSAGE(arr) (* (lora_message_t*)arr)
 
 static lora_message_t repeated_messages[REPEATED_MESSAGES_BUFFER_LEN];
 static uint8_t repeated_messages_index = 0;
@@ -84,18 +84,23 @@ bool compare_messages(lora_message_t msg1, lora_message_t msg2) {
         if (msg1.payload[i] != msg2.payload[i]) return false;
     }
 
+    printf("messages sont les mêmes\n");
     return true;
 }
 
 // Renvoie `true` si le message est nouveau
 bool store_repeated_message(lora_message_t msg) {
+    printf("stockage du message\n");
     for (uint8_t j = 0; j < REPEATED_MESSAGES_BUFFER_LEN; j++) {
         uint8_t i = (j + repeated_messages_index) % REPEATED_MESSAGES_BUFFER_LEN;
 
-        if (compare_messages(msg, repeated_messages[i]))
+        if (compare_messages(msg, repeated_messages[i])) {
+            printf("message déjà présent\n");
             return false;
+        }
     }
 
+    printf("message stocké\n");
     repeated_messages_index = (repeated_messages_index + 1) % REPEATED_MESSAGES_BUFFER_LEN;
     repeated_messages[repeated_messages_index] = msg;
     return true;
@@ -126,7 +131,7 @@ static sx127x_t sx127x;
 
 #define MON_ID 8
 
-typedef enum{
+typedef enum {
     EMETTEUR,
     RECEPTEUR,
     REPETTEUR,
@@ -356,6 +361,27 @@ int send_cmd(int argc, char **argv)
     return 0;
 }
 
+int setup_lora_reception(void) {
+    netdev_t *netdev = &sx127x.netdev;
+
+    /* Switch to continuous listen mode */
+    const netopt_enable_t single = false;
+    netdev->driver->set(netdev, NETOPT_SINGLE_RECEIVE, &single, sizeof(single));
+
+    /* No timeout */
+    const uint32_t timeout = 0;
+    netdev->driver->set(netdev, NETOPT_RX_TIMEOUT, &timeout, sizeof(timeout));
+
+    /* Switch to RX state */
+    netopt_state_t state = NETOPT_STATE_RX;
+
+    netdev->driver->set(netdev, NETOPT_STATE, &state, sizeof(state));
+
+    printf("Listen mode set\n");
+
+    return 0;
+}
+
 int listen_cmd(int argc, char **argv)
 {
     (void)argc;
@@ -381,22 +407,7 @@ int listen_cmd(int argc, char **argv)
     netdev->driver->set(netdev, NETOPT_SYNCWORD, &syncword,sizeof(syncword)); // syncword
     printf("Syncword set to %02x\n", syncword);
 
-    /* Switch to continuous listen mode */
-    const netopt_enable_t single = false;
-    netdev->driver->set(netdev, NETOPT_SINGLE_RECEIVE, &single, sizeof(single));
-
-    /* No timeout */
-    const uint32_t timeout = 0;
-    netdev->driver->set(netdev, NETOPT_RX_TIMEOUT, &timeout, sizeof(timeout));
-
-    /* Switch to RX state */
-    netopt_state_t state = NETOPT_STATE_RX;
-
-    netdev->driver->set(netdev, NETOPT_STATE, &state, sizeof(state));
-
-    printf("Listen mode set\n");
-
-    return 0;
+    return setup_lora_reception();
 }
 
 int syncword_cmd(int argc, char **argv)
@@ -596,9 +607,11 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
             len = dev->driver->recv(dev, NULL, 0, 0);
             dev->driver->recv(dev, message, len, &packet_info);
 
-            lora_message_t msg = CHAR_ARR_TO_ESSAGE(message);
+            lora_message_t msg = CHAR_ARR_TO_MESSAGE(message);
+            printf("lora mode = %d\n", lora_mode);
 
-            if(lora_mode == REPETTEUR && msg.nb_sauts < msg.nb_saut_max && store_repeated_message(msg)) {
+            // if(lora_mode == REPETTEUR && msg.nb_sauts < msg.nb_saut_max && store_repeated_message(msg)) {
+            if(lora_mode == REPETTEUR && msg.nb_sauts < msg.nb_saut_max) {
                 affiche_message(msg);
                 lora_message_t new_msg;
                 memcpy(&new_msg, &msg, sizeof(lora_message_t));
@@ -616,7 +629,7 @@ static void _event_cb(netdev_t *dev, netdev_event_t event)
                     puts("Cannot send: radio is still transmitting");
                 }
 
-                listen_cmd(0,NULL);
+                setup_lora_reception();
             }else{
                 //lora_mode == RECEPTEUR
                 // RECEPTEUR code
@@ -729,6 +742,8 @@ int init_sx1272_cmd(int argc, char **argv)
 	    }
         puts("5");
 
+        memset(repeated_messages, 0, sizeof(repeated_messages));
+
         return 0;
 }
 
@@ -772,7 +787,7 @@ int init_repeteur_cmd(int argc, char **argv){
 
     // --------------------------------------------------------------
     //fonctionement
-    listen_cmd(0,NULL); // on ecoute
+    setup_lora_reception();
 
     return 0;
 }
